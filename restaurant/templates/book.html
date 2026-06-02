@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h2>Reserve a Table</h2>
+    <form action="" method="POST" style="display: flex; flex-direction: column; gap: 15px; max-width: 400px;">
+        {% csrf_token %}
+        <label>Full Name:</label>
+        <input type="text" name="name" required style="padding: 8px;">
+        
+        <label>Number of Guests:</label>
+        <input type="number" name="no_of_guests" min="1" max="20" required style="padding: 8px;">
+        
+        <label>Booking Date & Time:</label>
+        <input type="datetime-local" name="booking_date" required style="padding: 8px;">
+        
+        <button type="submit" class="btn" style="border: none; cursor: pointer;">Submit Reservation</button>
+    </form>
+</div>
+{% endblock %}

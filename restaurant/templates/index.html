@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="hero">
+    <h2>Little Lemon Restaurant</h2>
+    <p>Chicago's favorite Mediterranean restaurant, crafted with love and fresh ingredients.</p>
+    <a href="{% url 'book' %}" class="btn">Reserve a Table</a>
+</div>
+
+<div class="container">
+    <h3>Our Philosophy</h3>
+    <p>We focus on traditional recipes served with a modern twist. Come experience our fresh salads, succulent meats, and homemade desserts prepared fresh daily by our chefs.</p>
+    
+    <h3 style="margin-top: 40px; border-bottom: 2px solid #495E57; padding-bottom: 10px;">Our Menu Items</h3>
+    <div class="menu-specials">
+        {% for item in menu %}
+        <div class="menu-card">
+            <div class="menu-image-container">
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}" class="food-img">
+                {% else %}
+                    <img src="{% static 'images/default.jpg' %}" alt="Default Food" class="food-img">
+                {% endif %}
+            </div>
+
+            <h4>
+                <a href="{% url 'menu_item_detail' item.id %}" style="color: #495E57; text-decoration: underline; font-weight: bold; cursor: pointer;">
+                    {{ item.title }} &rarr;
+                </a>
+            </h4>
+            
+            <p>Freshly prepared authentic Mediterranean dish. In stock: {{ item.inventory }}</p>
+            <span class="price">${{ item.price }}</span>
+        </div>
+        {% empty %}
+        <p>No items available in the menu right now. Go to Django Admin panel to add some dishes with images!</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

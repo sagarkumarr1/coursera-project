@@ -1,0 +1,30 @@
+body { font-family: 'Karla', sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+header { background-color: #495E57; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+header h1 { color: #F4CE14; margin: 0; font-size: 24px; }
+nav a { color: #fff; text-decoration: none; margin-left: 20px; font-weight: bold; }
+nav a:hover { color: #F4CE14; }
+.hero { background-color: #495E57; color: white; padding: 60px 20px; text-align: center; }
+.hero h2 { color: #F4CE14; font-size: 40px; margin: 0; }
+.container { max-width: 800px; margin: 40px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.btn { display: inline-block; background-color: #F4CE14; color: #495E57; padding: 10px 20px; text-decoration: none; font-weight: bold; border-radius: 4px; margin-top: 20px; }
+.btn:hover { background-color: #495E57; color: #F4CE14; border: 1px solid #F4CE14; }
+footer { text-align: center; padding: 20px; background: #333; color: #fff; margin-top: 40px; }
+
+
+/* Logo Styling */
+.logo-container { display: flex; align-items: center; color: #F4CE14; }
+.logo-icon { font-size: 30px; }
+
+/* Menu Cards Grid Layout */
+.menu-specials { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 20px; }
+.menu-card { background: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px solid #ddd; display: flex; flex-direction: column; justify-content: space-between; }
+.menu-card h4 { color: #495E57; margin-top: 0; }
+.menu-card p { font-size: 14px; color: #555; line-height: 1.4; }
+.menu-card .price { color: #F4CE14; font-weight: bold; font-size: 16px; margin-top: 10px; background-color: #495E57; padding: 5px 10px; border-radius: 4px; display: inline-block; width: max-content; }
+
+
+
+/* Food Images Custom Styling */
+.menu-image-container { width: 100%; height: 150px; overflow: hidden; border-radius: 6px; margin-bottom: 10px; }
+.food-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+.menu-card:hover .food-img { transform: scale(1.05); }
